@@ -1,10 +1,10 @@
-const CACHE_NAME = 'kidzone-v1';
+const CACHE_NAME = 'kidzone-v2';
 const PRECACHE = [
   '',
   'index.html',
   'manifest.webmanifest',
   'icons/icon.svg',
-  'games/colors.js',
+  'games/play.css', 'games/play.js', 'games/colors.js',
   'games/shapes.js',
   'games/animals.js',
   'games/bigsmall.js',

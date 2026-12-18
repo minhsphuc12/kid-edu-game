@@ -5,10 +5,14 @@ It is built with plain HTML, CSS, and JavaScript (no framework, no build step).
 
 ## Features
 
-- 16 mini-games grouped by age ranges.
+- 30 mini-games grouped by age ranges.
 - Simple scoring system with stars.
 - Local high-score persistence using `localStorage`.
 - Kid-safe design (no ads, no external links, no data collection).
+
+The 5–6 and 7–8 tabs start with 12 Vietnamese touch games. These rounds have no countdown. Each session has eight rounds. Piano includes a free-play mode.
+
+Run `node test-play.js` with Playwright Chromium installed to check both age groups on phone-sized viewports.
 
 ## Project Structure
 

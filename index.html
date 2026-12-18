@@ -386,6 +386,7 @@
     #timer-alert.show { transform: translateX(-50%) translateY(0); }
     #timer-alert .ta-big { font-size: 1.55rem; display: block; margin-bottom: 2px; }
   </style>
+  <link rel="stylesheet" href="games/play.css">
 </head>
 <body>
 
@@ -464,6 +465,7 @@
   </div>
 </div>
 
+<script src="games/play.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════
    UTILS
@@ -512,6 +514,7 @@ const AGE_GROUPS = [
   },
   { id: '5-6',  label: '5–6',  badge: '⭐', color: '#FF6B6B', timeLimit: 15,
     games: [
+      ...playPack.cards,
       { id: 'count',     icon: '🔢', name: 'Count It!'   },
       { id: 'letters',   icon: '🔤', name: 'ABC Match'   },
       { id: 'easymath',  icon: '➕', name: 'Easy Math'   },
@@ -523,6 +526,7 @@ const AGE_GROUPS = [
   },
   { id: '7-8',  label: '7–8',  badge: '🚀', color: '#C3A6FF', timeLimit: 12,
     games: [
+      ...playPack.cards,
       { id: 'math20',    icon: '🧮', name: 'Math Race'   },
       { id: 'spellit',   icon: '✏️', name: 'Spell It!'   },
       { id: 'flags',     icon: '🌍', name: 'Flag Quiz'   },
@@ -648,7 +652,10 @@ function showScreen(id) {
   document.getElementById(id).classList.remove('hidden');
 }
 
+let roundTimer;
 function goHome() {
+  clearTimeout(roundTimer);
+  document.getElementById("game-area").replaceChildren();
   stopQTimer();
   showScreen('home');
   refreshHomeStars();
@@ -679,7 +686,7 @@ function startQTimer() {
       if (canAns) {
         canAns = false;
         showFeedback('⏰');
-        setTimeout(function() { qIndex++; nextQ(); }, 830);
+        roundTimer = setTimeout(function() { qIndex++; nextQ(); }, 830);
       }
     }
   }, 1000);
@@ -709,6 +716,7 @@ function updateQTimerUI() {
 ═══════════════════════════════════════════════════ */
 function startGame(gameId, gameName, gameIcon) {
   currentGame = gameId;
+  document.getElementById('q-timer-wrap').style.display = playPack.games[gameId] ? 'none' : '';
   qIndex      = 0;
   sessionSc   = 0;
   canAns      = true;
@@ -721,24 +729,28 @@ function startGame(gameId, gameName, gameIcon) {
 
 function nextQ() {
   if (qIndex >= TOTAL_Q) { endGame(); return; }
-  canAns = true;
+  canAns = false;
   document.getElementById('prog-fill').style.width = ((qIndex / TOTAL_Q) * 100) + '%';
 
   const area = document.getElementById('game-area');
   area.style.opacity   = '0';
   area.style.transform = 'translateY(8px)';
 
-  setTimeout(function() {
+  roundTimer = setTimeout(function() {
     area.replaceChildren();
+    area.scrollTop = 0;
+    document.getElementById("game").scrollTop = 0;
+    canAns = true;
     dispatchGame(currentGame, area);
     area.style.transition = 'opacity .26s, transform .26s';
     area.style.opacity    = '1';
     area.style.transform  = 'translateY(0)';
-    startQTimer();
+    if (!playPack.games[currentGame]) startQTimer();
   }, 120);
 }
 
 function dispatchGame(gameId, area) {
+  if (playPack.games[gameId]) return playPack.start(gameId, area);
   switch(gameId) {
     case 'colors':   setup_colors(area);   break;
     case 'shapes':   setup_shapes(area);   break;
@@ -771,7 +783,7 @@ function onCorrect() {
   document.getElementById('game-score').textContent = sessionSc;
   showFeedback(pick(FB_CORRECT));
   spawnConfetti();
-  setTimeout(function() { qIndex++; nextQ(); }, 830);
+  roundTimer = setTimeout(function() { qIndex++; nextQ(); }, 830);
 }
 
 function onWrong() {

@@ -12,7 +12,7 @@ const { chromium } = require('playwright');
 
   try {
     await page.goto('http://localhost:8765', { waitUntil: 'networkidle' });
-    const firstCard = page.locator('.game-card').first();
+    const firstCard = page.locator('.game-card').filter({hasText:'Count It!'}).first();
     await firstCard.waitFor({ state: 'visible', timeout: 3000 });
     await firstCard.click();
     // Đợi màn game: có .game-area và ít nhất 1 nút đáp án

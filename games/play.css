@@ -1,0 +1,23 @@
+.game-card .gn,.game-ttl {font: 900 15px Nunito,system-ui,sans-serif}
+.game-card,.play button {touch-action:manipulation}
+#game-area:has(.play) {padding:12px;flex-shrink:0}
+.play {width:100%;text-align:center;font:800 16px/1.35 Nunito,system-ui,sans-serif;color:#263756;display:grid;gap:12px;justify-items:center}
+.play small {color:#59638b;font-size:13px}
+.play .scene {background:linear-gradient(#ccf3ff,#effffe 66%,#c4efab 66%);border-radius:20px;width:100%;padding:14px 6px;font-size:36px}
+.play .row {display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%}
+.play button {border:0;border-radius:14px;min-height:46px;min-width:44px;padding:6px 10px;font:inherit;font-size:20px;background:#e4eaff;color:#243351;box-shadow:0 3px #bcc9ef;cursor:pointer}
+.play button:active {transform:translateY(2px);box-shadow:none}
+.play .go,.play .yes {background:#85edc9;box-shadow:0 3px #49bc9a}
+.play .grid {display:grid;gap:5px;width:100%;max-width:310px;padding:7px;background:#d4f3be;border-radius:18px}
+.play .grid>* {min-width:0;min-height:0;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(22px,7.5vw,34px);padding:0;border-radius:10px}
+.play .tile {background:#f6ffde}
+.play .rock {background:#88cb86}
+.play .hint {color:#875113;font-size:15px;min-height:21px}
+.play .pie {width:174px;aspect-ratio:1;border:12px solid #eaa34c;box-shadow:0 5px #b96b38,inset 0 0 0 5px #f16d49;border-radius:50%;background:#ffdc76;display:grid;grid-template-columns:repeat(3,1fr);align-content:center;font-size:25px;padding:10px}
+.play .note {flex:1;min-width:0;height:132px;display:flex;align-items:end;justify-content:center;padding:6px 0;font-size:16px}
+.play .lit {outline:4px solid #34486d;transform:translateY(5px)}
+.play .pictures {display:grid;width:100%;gap:4px;background:#d3f3ff;padding:6px;border-radius:16px}
+.play .pictures>* {font-size:clamp(23px,7vw,32px);padding:0;display:grid;place-items:center;min-height:44px;background:#fff9;box-shadow:none;border-radius:10px}
+.play .pictures .yes {background:#90efaf}
+.play svg {display:block;width:100%}
+@media(max-height:680px){.play{gap:8px}.play .grid{max-width:260px}#game{padding:8px;gap:6px}}
